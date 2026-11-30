@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>SocialMedia - Official Autonomous Social Media Orchestration Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            plum: {
+              950: '#120a1d',
+              900: '#170f24',
+              850: '#1c122c',
+              800: '#241838',
+              750: '#2b1d42',
+              700: '#362254',
+              600: '#4c2d73',
+              500: '#7e42b8',
+              border: '#2e1d47'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    /* Strict Viewport & Universal No-Horizontal-Scroll Screen Lock */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden !important;
+      position: relative;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden !important;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Universal Responsive Button & Micro-Interactions */
+    button, a, input, select, textarea, [role="button"] {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    button:active:not(:disabled), [role="button"]:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid rgba(244, 63, 94, 0.6);
+      outline-offset: 2px;
+    }
+
+    /* Fluid View Transition */
+    #view-content {
+      animation: viewFadeSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    @keyframes viewFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Header Strict Alignment & Dropdown Popout Permitted */
+    header {
+      min-height: 4rem;
+      box-sizing: border-box !important;
+      overflow: visible !important;
+    }
+    header button, header .header-item, header .header-pill {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      max-height: 38px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Smooth Real-Time Metric Pulsing */
+    .live-metric-pulse {
+      animation: metricGlow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes metricGlow {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.18); color: #f43f5e; text-shadow: 0 0 12px rgba(244, 63, 94, 0.7); }
+      100% { transform: scale(1); }
+    }
+
+    /* Midnight Plum & Rose Gold Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #170f24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b2354;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #543178;
+    }
+
+    /* Velvet Amethyst Card Styles */
+    .card-clean {
+      background: #241838;
+      border: 1px solid #2e1d47;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+    }
+    .card-clean:hover {
+      border-color: rgba(244, 63, 94, 0.25);
+      box-shadow: 0 8px 25px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Ambient Rose-Gold Glow */
+    .rose-glow {
+      box-shadow: 0 0 20px -3px rgba(244, 63, 94, 0.3);
+    }
+
+    /* Floating Island Shadow */
+    .island-shadow {
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.07);
+    }
+
+    /* Print Stylesheet for Executive PDF Export */
+    @media print {
+      body > :not(#executive-report-modal) {
+        display: none !important;
+      }
+      #executive-report-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      #executive-report-modal > div {
+        position: static !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .print\:hidden {
+        display: none !important;
+      }
+      #printable-report-body {
+        display: block !important;
+        width: 100% !important;
+        padding: 20px !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #printable-report-body .card-clean,
+      #printable-report-body div[class*="bg-[#241838]"],
+      #printable-report-body div[class*="bg-[#1c122c]"],
+      #printable-report-body div[class*="bg-[#140b20]"] {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+      #printable-report-body table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+      }
+      #printable-report-body th,
+      #printable-report-body td {
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+      #printable-report-body span,
+      #printable-report-body p,
+      #printable-report-body h1,
+      #printable-report-body h2,
+      #printable-report-body h3,
+      #printable-report-body h4,
+      #printable-report-body div {
+        color: #0f172a !important;
+      }
+      #printable-report-body .text-emerald-400,
+      #printable-report-body .text-emerald-300 {
+        color: #059669 !important;
+      }
+      #printable-report-body .text-purple-300,
+      #printable-report-body .text-purple-400 {
+        color: #6b21a8 !important;
+      }
+      #printable-report-body .text-rose-400,
+      #printable-report-body .text-rose-500 {
+        color: #e11d48 !important;
+      }
+    }
+
+    /* ========================================================
+       Color Blindness & Visual Accessibility System
+       ======================================================== */
+    /* Daltonization SVG Filters */
+    html.cb-protanopia {
+      filter: url('#protanopia-filter');
+    }
+    html.cb-deuteranopia {
+      filter: url('#deuteranopia-filter');
+    }
+    html.cb-tritanopia {
+      filter: url('#tritanopia-filter');
+    }
+    html.cb-monochrome {
+      filter: url('#monochrome-filter');
+    }
+
+    /* WCAG AAA High Contrast Mode */
+    html.cb-high-contrast body {
+      background-color: #05020a !important;
+      color: #ffffff !important;
+    }
+    html.cb-high-contrast .card-clean,
+    html.cb-high-contrast [class*="bg-[#1c122c]"],
+    html.cb-high-contrast [class*="bg-[#241838]"],
+    html.cb-high-contrast [class*="bg-[#170f24]"],
+    html.cb-high-contrast aside,
+    html.cb-high-contrast header {
+      background-color: #0c0617 !important;
+      border: 1.5px solid #ffffff !important;
+      box-shadow: none !important;
+    }
+    html.cb-high-contrast [class*="text-slate-400"],
+    html.cb-high-contrast [class*="text-purple-300"],
+    html.cb-high-contrast [class*="text-slate-300"] {
+      color: #f8fafc !important;
+      font-weight: 500 !important;
+    }
+    html.cb-high-contrast a,
+    html.cb-high-contrast button {
+      outline-offset: 2px;
+    }
+    html.cb-high-contrast a:focus,
+    html.cb-high-contrast button:focus {
+      outline: 3px solid #facc15 !important;
+    }
+
+    /* Double-Coding: Patterned & Distinct Borders for Non-Color Reliance */
+    html.cb-patterns [class*="bg-emerald-"],
+    html.cb-patterns [class*="from-emerald-"],
+    html.cb-patterns .badge-live,
+    html.cb-patterns .badge-approved {
+      border: 2px solid #34d399 !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.02em !important;
+    }
+    html.cb-patterns [class*="bg-amber-"],
+    html.cb-patterns [class*="bg-yellow-"],
+    html.cb-patterns .badge-pending {
+      border: 2px dashed #fbbf24 !important;
+      font-weight: 800 !important;
+    }
+    html.cb-patterns [class*="bg-rose-"],
+    html.cb-patterns [class*="bg-red-"],
+    html.cb-patterns .badge-rejected {
+      border: 2px double #f87171 !important;
+      font-weight: 800 !important;
+    }
+
+    /* Readability & Enhanced Text Sizing */
+    html.cb-large-text {
+      font-size: 106% !important;
+    }
+    html.cb-large-text body {
+      line-height: 1.65 !important;
+      letter-spacing: 0.015em !important;
+    }
+  </style>
+</head>
+<body class="bg-[#170f24] text-slate-100 antialiased selection:bg-rose-500 selection:text-white font-sans min-h-screen">
+
+  <!-- SVG Filters for Color Blind Vision Modes -->
+  <svg id="colorblind-filters" style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+    <defs>
+      <!-- Protanopia (Red-Blind / Weak) -->
+      <filter id="protanopia-filter">
+        <feColorMatrix type="matrix" values="
+          0.567, 0.433, 0.000, 0, 0
+          0.558, 0.442, 0.000, 0, 0
+          0.000, 0.242, 0.758, 0, 0
+          0.000, 0.000, 0.000, 1, 0" />
+      </filter>
+
+      <!-- Deuteranopia (Green-Blind / Weak - Most Common) -->
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="
+          0.625, 0.375, 0.000, 0, 0
+          0.700, 0.300, 0.000, 0, 0
+          0.000, 0.300, 0.700, 0, 0
+          0.000, 0.000, 0.000, 1, 0" />
+      </filter>
+
+      <!-- Tritanopia (Blue-Yellow Blind) -->
+      <filter id="tritanopia-filter">
+        <feColorMatrix type="matrix" values="
+          0.950, 0.050, 0.000, 0, 0
+          0.000, 0.433, 0.567, 0, 0
+          0.000, 0.475, 0.525, 0, 0
+          0.000, 0.000, 0.000, 1, 0" />
+      </filter>
+
+      <!-- Achromatopsia / Monochromacy (Total Color Blindness / Grayscale) -->
+      <filter id="monochrome-filter">
+        <feColorMatrix type="matrix" values="
+          0.299, 0.587, 0.114, 0, 0
+          0.299, 0.587, 0.114, 0, 0
+          0.299, 0.587, 0.114, 0, 0
+          0.000, 0.000, 0.000, 1, 0" />
+      </filter>
+    </defs>
+  </svg>
+  
+  <!-- Root App Shell -->
+  <div id="app">
+    <div class="min-h-screen bg-[#170f24] flex items-center justify-center">
+      <div class="flex items-center space-x-3 text-purple-300 text-sm font-medium">
+        <div class="w-5 h-5 border-2 border-rose-500 border-t-transparent rounded-full animate-spin"></div>
+        <span>Starting SocialMedia Manager...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent Config & Workflows -->
+  <script src="js/agents-config.js?v=20261111_8"></script>
+  
+  <!-- Real Brand Social Media Icons -->
+  <script src="js/social-icons.js?v=20261111_8"></script>
+
+  <!-- Views -->
+  <script src="js/views/landing.js?v=20261111_8"></script>
+  <script src="js/views/onboarding.js?v=20261111_8"></script>
+  <script src="js/views/auth.js?v=20261111_8"></script>
+  <script src="js/views/dashboard.js?v=20261111_9"></script>
+  <script src="js/views/control-center.js?v=20261111_8"></script>
+  <script src="js/views/calendar.js?v=20261111_8"></script>
+  <script src="js/views/approvals.js?v=20261116_6"></script>
+  <script src="js/views/inbox.js?v=20261116_7"></script>
+  <script src="js/views/accounts.js?v=20261111_8"></script>
+  <script src="js/views/analytics.js?v=20261116_10"></script>
+  <script src="js/views/settings.js?v=20261111_8"></script>
+
+  <!-- Application Controller -->
+  <script src="js/app.js?v=20261116_7"></script>
+</body>
+</html>

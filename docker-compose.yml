@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n-socialmedia
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=Europe/Amsterdam
+      - N8N_DEFAULT_BINARY_DATA_MODE=default
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  server:
+    image: mcr.microsoft.com/powershell:lts-alpine-3.17
+    container_name: socialmedia-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: ["pwsh", "-File", "/app/server.ps1"]
+    depends_on:
+      - n8n
+
+volumes:
+  n8n_data:
+    external: true
+    name: n8n_n8n_data

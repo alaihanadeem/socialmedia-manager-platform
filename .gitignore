@@ -1,0 +1,27 @@
+# ==============================================================
+# PROPRIETARY N8N WORKFLOW CANVASES & ARCHIVES (DO NOT COMMIT)
+# ==============================================================
+n8n-wfs.json
+n8n-wfs.backup.json
+n8n-wfs.pre-english.json
+n8n-wf*.json
+scratch/
+scratch/*
+
+# ==============================================================
+# LOCAL RUNTIME DATABASE & SENSITIVE DATA
+# ==============================================================
+data/
+data/*
+uploads/generated/
+uploads/generated/*
+*.bak
+*.log
+dummy.txt
+
+# ==============================================================
+# SYSTEM & ENVIRONMENT
+# ==============================================================
+.env
+.DS_Store
+Thumbs.db
